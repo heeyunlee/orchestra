@@ -100,16 +100,21 @@ in an active project to avoid ambiguous discovery.
 
 Try `/orchestra-draw Use this approved brief and save state in design/rounds/usage-alert/STATE.md.`
 
+## Keep skills up to date
+
+For CLI-managed installations, run `npx skills check` to find available updates and
+`npx skills update orchestra-draw` to update a named skill. Review local edits before updating
+a modified skill.
+
+For manual installations, compare `metadata.version` in your installed `SKILL.md` with the
+same file in this repository. When updating, replace the whole skill folder so its references
+and templates stay in sync.
+
 ## Customize the workflow
 
-For CLI-managed installations, use `npx skills list` to see what's installed,
-`npx skills check` to check for updates, and `npx skills remove orchestra-research` to remove one
-stage. Review local edits before updating a modified skill.
-
-
-- **Remove a stage:** remove its copied folder from your host's skill directory. Supply the next
-  stage with the equivalent input from your own process. For example, use a research team's
-  agreed brief with `orchestra-draw`.
+- **Remove a stage:** use `npx skills remove orchestra-research` for a CLI-managed installation,
+  or remove its copied folder for a manual installation. Supply the next stage with the equivalent
+  input from your own process. For example, use a research team's agreed brief with `orchestra-draw`.
 - **Replace a stage:** edit your local copy or install a custom skill. Keep the agreed input and
   output fields that downstream stages use. Give custom skills unique names when both copies
   will be installed.

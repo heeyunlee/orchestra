@@ -1,6 +1,8 @@
 ---
 name: orchestra-conquer
 description: Executes a dependency-aware design delivery plan and tracks real verification through readiness. Use when implementation slices are ready to start or delivery needs to resume from a checkpoint.
+metadata:
+  version: "0.1.0"
 ---
 
 # Run the implementation plan

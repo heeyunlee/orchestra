@@ -1,6 +1,8 @@
 ---
 name: orchestra-init
 description: Checks available skills and interviews a team about tools and project defaults. Use when initializing orchestra or updating the tracker, skills, plugins, connectors, MCP servers, or workflow settings.
+metadata:
+  version: "0.1.0"
 ---
 
 # Initial Lines
