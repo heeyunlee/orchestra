@@ -24,6 +24,19 @@ when independence is required. They should leave the artifact unchanged.
   contrast, navigation, deep-link or reload behavior, and layout at the agreed sizes where
   applicable. Report limitations of browser, device, visual or accessibility tooling.
 
+## When the revision cannot be rendered
+
+Record what prevented inspection. If the exact revision's editable artifact or source is available,
+continue with checks it can establish, such as whether a required error state exists in the source.
+For each such result, mark the evidence as source-only and cite the file and relevant screen, state,
+or component. Carry checks that require a rendered view or live interaction forward as unverified.
+If the exact revision's source is also unavailable, record the affected checks as unverified and
+request inspectable evidence for that revision.
+
+For example, in a library room booking prototype, the source for `r2` includes a message for an
+unavailable room. Record that the state exists in source. Keep the required narrow-screen check
+open until someone verifies that the message and retry button are visible in the rendered `r2`.
+
 ## Decision and follow-through
 
 Use the project's severity rubric when supplied. Otherwise use this rubric:
