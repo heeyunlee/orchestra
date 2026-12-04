@@ -1,6 +1,8 @@
 ---
 name: orchestra-divide
 description: Turns an approved design into implementation slices, dependencies, and QA checks. Use when engineering needs a delivery plan tied to the exact approved revision.
+metadata:
+  version: "0.1.0"
 ---
 
 # Plan the engineering work

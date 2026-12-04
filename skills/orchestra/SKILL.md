@@ -1,6 +1,8 @@
 ---
 name: orchestra
 description: Routes /orchestra to an individual stage or takes a product request through Why, Research, Draw, Divide, and Conquer. Use for /orchestra menu shortcuts or a request that starts with Let's build.
+metadata:
+  version: "0.1.0"
 ---
 
 # Orchestra
