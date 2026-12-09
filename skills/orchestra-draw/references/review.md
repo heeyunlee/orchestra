@@ -23,6 +23,14 @@ when independence is required. They should leave the artifact unchanged.
   Record viewport or device, inputs, and outcomes. Check keyboard focus, overlap, clipping,
   contrast, navigation, deep-link or reload behavior, and layout at the agreed sizes where
   applicable. Report limitations of browser, device, visual or accessibility tooling.
+- **Wording:** When the profile's `Language and voice` section lists languages, run
+  `orchestra-polyglot`'s Read job on the revision's new or changed strings, once per language,
+  the source language included. Read returns a table per language: each string is `ok`,
+  `wrong` with a rewrite, or `ask` with a question for the owner. It never clears a revision:
+  an `ok` row means no problem found, not approved copy. Treat a `wrong` row as P1 and an `ask`
+  row as an open decision. Under `Wording decisions: Auto`, rewrites marked applied go into the
+  next revision and are rechecked there. If `orchestra-polyglot` is unavailable, record the lane
+  as skipped in the revision's residual limitations, with the languages it would have read.
 
 ## When the revision cannot be rendered
 

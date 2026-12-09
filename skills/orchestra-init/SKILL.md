@@ -2,7 +2,7 @@
 name: orchestra-init
 description: Checks available skills and interviews a team about tools and project defaults. Use when initializing orchestra or updating the tracker, skills, plugins, connectors, MCP servers, or workflow settings.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Initial Lines
@@ -45,7 +45,19 @@ let the user defer any field.
    what the product does, who it serves, and the current user or company goal. Ask only for
    missing information that would change the design work, and let the user defer it. Link to the
    source when available. Ask before saving sensitive context in a shared project file.
-4. **Design and delivery.** Ask where to find design guidelines, artifacts, and checkpoints.
+4. **Language and voice.** Ask: **"Which languages does the product ship in?"** One language
+   counts: an English-only product still has a voice. If the user answers `None`, record `None`
+   and move on. Otherwise invoke the `orchestra-polyglot` skill by name and ask for its Set up
+   job, passing the languages, the project root, and `Wording decisions: Auto`. Don't ask the
+   user to choose between Ask and Auto: agents take the measured or recommended wording, and the
+   user can change the line to `Ask` in the profile later. If an existing profile already says
+   `Ask`, keep it. Set up measures the strings, takes the measured or recommended answer to each
+   voice question, shows one summary to confirm, and returns a `Language and voice` section and one voice file per language. It writes nothing; this skill
+   saves what it returns, with the rest of the profile. If `orchestra-polyglot` isn't
+   installed, say so, give the install command
+   `npx skills add heeyunlee/orchestra --skill orchestra-polyglot`, and record
+   `Unspecified (orchestra-polyglot not installed)`. Never ask the voice questions yourself.
+5. **Design and delivery.** Ask where to find design guidelines, artifacts, and checkpoints.
    Ask who approves designs, what evidence they need, and what counts as ready to deliver.
    Ask about merge or release approval if the project instructions leave it open.
 
@@ -70,7 +82,8 @@ let the user defer any field.
    [profile template](assets/ORCHESTRA-SCORE.md) and record deferred choices as `Unspecified`.
    Resolve any conflict with the project's governing instructions before saving the affected value.
 2. Save confirmed settings in `ORCHESTRA-SCORE.md` at the project root or the agreed location.
-   Preserve unrelated settings on update. When the host cannot write files, return ready-to-paste
+   Preserve unrelated settings on update. Save the voice files `orchestra-polyglot` returned at
+   the paths its section names, after the user confirms them. When the host cannot write files, return ready-to-paste
    Markdown and its intended path.
 3. Give the user the path and one example invocation. Setup records preferences. Ask for
    tracker identifiers or links and keep credentials in the host's supported connection settings.
@@ -110,3 +123,21 @@ tickets in project `SHOP`, the user might choose:
 With those settings, Draw skips Jira and Divide can read it when permitted. If access is
 unavailable, Divide can still return Jira-ready Markdown drafts. The user can edit the
 profile or rerun init to change a selection.
+
+A product that ships in English and Korean, with `orchestra-polyglot` installed. Set up measures
+the strings, takes the measured or recommended answer to each voice question, shows one summary
+to confirm, and returns this section with two voice files:
+
+```markdown
+## Language and voice
+
+- Languages: en (source), ko
+- String files: `lib/l10n/app_*.arb`
+- Wording decisions: Auto
+- en: US spelling · sentence case → `docs/wording/en.md`
+- ko: 해요체 · no 당신 → `docs/wording/ko.md`
+```
+
+Init saves the section in the profile and the two files at those paths. Without
+`orchestra-polyglot`, the section reads `Unspecified (orchestra-polyglot not installed)` and
+Draw asks about localized copy when a round needs it.

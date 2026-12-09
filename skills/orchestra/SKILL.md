@@ -2,7 +2,7 @@
 name: orchestra
 description: Routes /orchestra to an individual stage or takes a product request through Why, Research, Draw, Divide, and Conquer. Use for /orchestra menu shortcuts or a request that starts with Let's build.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Orchestra
@@ -21,6 +21,13 @@ workflow or skill as input.
 | `/orchestra draw` | `/orchestra-draw` | Draw, review, approve, or resume a design round |
 | `/orchestra divide` | `/orchestra-divide` | Plan implementation slices and verification |
 | `/orchestra conquer` | `/orchestra-conquer` | Execute a delivery plan and verify readiness |
+
+Companion, not a stage. The full workflow never runs it as a step; Init, Draw and Conquer call it
+when the profile lists languages. It can also be run on its own:
+
+| Menu shortcut | Direct command | Purpose |
+| --- | --- | --- |
+| `/orchestra polyglot` | `/orchestra-polyglot` | Voice: set, write or check copy in each language |
 
 An exact installed skill name is also a valid stage. This lets users invoke a custom skill
 such as `/orchestra orchestra-accessibility`. Discover it through the host's available skills or its

@@ -9,6 +9,14 @@ Use this profile with the project's governing instructions. Update it when workf
 - Current user or company goal relevant to this product:
 - Relevant product brief or decision links:
 
+## Language and voice
+
+Unspecified
+
+Set by `orchestra-polyglot` Set up through `orchestra-init`. `None` means the project opted out.
+The section lists the languages (source first), the string files, `Wording decisions: Ask` or
+`Auto` (Init sets `Auto`: agents use the recommended wording without asking), and each language's confirmed settings with the path to its voice file.
+
 ## Companion tools by stage
 
 For each stage, replace `Unspecified` with `None` or with checklist items.

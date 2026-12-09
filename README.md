@@ -51,7 +51,10 @@ how product context changes the brief.
 | [`/orchestra-divide`](skills/orchestra-divide/SKILL.md) | An approved revision | Independently verifiable implementation slices and dependencies |
 | [`/orchestra-conquer`](skills/orchestra-conquer/SKILL.md) | A delivery plan with dependencies | Verified delivery evidence or a resumable checkpoint |
 
-Companion skill, usable on its own or from the stages:
+Companion skill, usable on its own or from the stages. For a product that ships in more than one
+language, or wants a set voice in one, it is a companion of Init and Draw: Init calls it to set
+the voice, Draw calls it to write copy and to read each language in review, and Conquer reads
+changed strings before a merge or release approval ask.
 
 | Command | Bring | Get |
 | --- | --- | --- |
@@ -70,7 +73,13 @@ npx skills add heeyunlee/orchestra --skill orchestra-init
 Run `/orchestra-init` to discover available tools and choose which skills, plugins,
 connectors, and MCP servers to use in each stage. For example, check
 `mattpocock-skills:grill-with-docs` for Why and leave it unchecked for Research.
-The interview also captures your tracker, design, and delivery defaults.
+The interview also captures your tracker, design, and delivery defaults, and asks which languages
+the product ships in. With [`orchestra-polyglot`](skills/orchestra-polyglot/SKILL.md) installed,
+init runs its Set up and saves the voice settings and a voice file per language:
+
+```sh
+npx skills add heeyunlee/orchestra --skill orchestra-polyglot
+```
 
 Selections are saved in `ORCHESTRA-SCORE.md` at your project's root. Edit the
 `[x]` and `[ ]` entries there or run init again to change them. Each stage reads
