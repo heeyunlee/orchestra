@@ -1,0 +1,10 @@
+{
+  "@@locale": "ko",
+  "save": "저장",
+  "@save": { "description": "button" },
+  "done": "저장했어요.",
+  "notice": "처리가 끝났습니다.",
+  "both": "연결됐어요. 정상적으로 작동합니다.",
+  "greet": "안녕하세요, {name}님",
+  "removed": "{count, plural, one{항목 {count}개를 지웠어요.} other{항목 {count}개를 지웠어요.}}"
+}

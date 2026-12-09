@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- a comment -->
+    <string name="app_name" translatable="false">Fixture</string>
+    <string name="save">Enregistrer</string>
+    <string name="apostrophe">L\'import n\'a pas fonctionné &amp; c\'est dommage.</string>
+    <plurals name="files">
+        <item quantity="one">%d fichier</item>
+        <item quantity="other">%d fichiers</item>
+    </plurals>
+    <string-array name="steps">
+        <item>Importez un relevé</item>
+        <item>Vérifiez vos données</item>
+    </string-array>
+</resources>

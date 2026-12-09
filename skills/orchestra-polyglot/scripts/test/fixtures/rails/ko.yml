@@ -1,0 +1,15 @@
+# Rails-style
+ko:
+  save: 저장
+  messages:
+    done: "저장했어요."
+    notice: '처리가 끝났습니다.'
+    both: |
+      연결됐어요.
+      정상적으로 작동합니다.
+    folded: >
+      첫째 줄
+      둘째 줄
+  count: 3
+  shared: &shared
+    - not supported
