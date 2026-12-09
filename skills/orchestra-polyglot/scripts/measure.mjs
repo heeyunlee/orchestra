@@ -65,7 +65,7 @@
  *
  * EXIT CODES  0 ok, 1 read or parse error, 2 usage error, 3 unknown file extension.
  */
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -623,4 +623,7 @@ function main() {
 
 export { stripped, expandIcu, readFile, normLang, langFromPath };
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+// Compare real paths: run through a symlinked skill folder (such as .agents/skills), argv[1] keeps
+// the link while import.meta.url is already resolved.
+const isEntry = (arg) => { try { return realpathSync(arg) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
+if (process.argv[1] && isEntry(process.argv[1])) main();

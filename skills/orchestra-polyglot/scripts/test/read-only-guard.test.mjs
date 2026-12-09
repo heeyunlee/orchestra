@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { decide } from "../read-only-guard.mjs";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const GUARD = fileURLToPath(new URL("../read-only-guard.mjs", import.meta.url));
 
@@ -66,4 +69,20 @@ test("answers the hook with a deny decision, or with nothing", () => {
   assert.equal(denied.hookSpecificOutput.permissionDecision, "deny");
   assert.match(denied.hookSpecificOutput.permissionDecisionReason, /only reads/);
   assert.equal(hook({ tool_name: "Read", tool_input: { file_path: "a" } }), null);
+});
+
+test("still refuses when the skill folder is reached through a symlink", () => {
+  const dir = mkdtempSync(join(tmpdir(), "polyglot-guard-"));
+  const link = join(dir, "skill");
+  symlinkSync(fileURLToPath(new URL("../..", import.meta.url)), link);
+  try {
+    const run = spawnSync(process.execPath, [join(link, "scripts", "read-only-guard.mjs")], {
+      input: JSON.stringify({ tool_name: "Write", tool_input: { file_path: "a" } }),
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(JSON.parse(run.stdout).hookSpecificOutput.permissionDecision, "deny");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
