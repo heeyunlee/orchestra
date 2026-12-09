@@ -5,8 +5,8 @@
 // the written limits in SKILL.md, not a sandbox: it reads the hook's JSON on stdin and answers
 // with a deny decision, or with nothing to let the call through.
 
-import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { readFileSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const WRITE_TOOLS = new Set(["Edit", "MultiEdit", "Write", "NotebookEdit"]);
 
@@ -66,4 +66,12 @@ function main() {
   );
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+// Compare real paths, so the hook still runs when the skill folder is reached through a symlink.
+const isEntry = (arg) => {
+  try {
+    return realpathSync(arg) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+};
+if (process.argv[1] && isEntry(process.argv[1])) main();

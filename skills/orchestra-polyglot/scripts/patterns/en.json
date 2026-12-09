@@ -66,8 +66,8 @@
   },
   {
    "id": "us-spelling",
-   "label": "contains a US spelling (color, favorite, center, neighbor, behavior, gray, catalog, canceled, traveling)",
-   "match": "(?<![\\p{L}'’-])(?:colou?r(?:s|ed|ing)?|favou?rites?|centers?|neighbou?rs?|behaviou?rs?|gray|catalog(?:s|ed)?|canceled|traveling|labeled|license)(?![\\p{L}-])",
+   "label": "contains a US spelling (color, favorite, center, neighbor, behavior, gray, catalog, canceled, traveling, labeled; \"license\" is left out because UK English uses it as the verb)",
+   "match": "(?<![\\p{L}'’-])(?:color(?:s|ed|ing)?|favorites?|centers?|neighbors?|behaviors?|gray|catalog(?:s|ed)?|canceled|traveling|labeled)(?![\\p{L}-])",
    "flags": "iu",
    "occurrences": true
   },

@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { stripped } from '../measure.mjs';
 
@@ -133,5 +135,32 @@ test('bundled en, fr, ko pattern files load and every pattern compiles', async (
     const res = measure(['--lang', lang, '--patterns', lang, fx(lang === 'en' ? 'Localizable.xcstrings' : lang === 'fr' ? 'fr.json' : 'app_ko.arb')]);
     assert.ok(res.patterns.length > 10, lang);
     assert.ok(res.patterns.every((p) => p.of >= p.count), lang);
+  }
+});
+
+test('runs when the skill folder is reached through a symlink', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'polyglot-link-'));
+  const link = join(dir, 'skill');
+  symlinkSync(join(HERE, '..', '..'), link);
+  try {
+    const r = spawnSync(process.execPath, [join(link, 'scripts', 'measure.mjs'), '--lang', 'ko', '--patterns', 'ko', fx('app_ko.arb')], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(JSON.parse(r.stdout).strings, 6);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a consistently British string is not counted as mixed spelling', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'polyglot-en-'));
+  const file = join(dir, 'app_en.arb');
+  writeFileSync(file, JSON.stringify({ '@@locale': 'en', uk: 'Your favourite colour and neighbour behaviour', us: 'Your favorite color' }));
+  try {
+    const res = measure(['--lang', 'en', '--patterns', 'en', file]);
+    assert.equal(pat(res, 'us-spelling').count, 1);
+    assert.equal(pat(res, 'uk-spelling').count, 1);
+    assert.equal(res.mixed.find((m) => m.id.includes('spelling')).count, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
