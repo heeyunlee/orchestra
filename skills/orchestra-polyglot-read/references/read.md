@@ -21,7 +21,8 @@ At most 40 strings a run. Past 40, read the first 40 in the order given and list
 
 ## Each run
 
-1. **The pack and the voice file.** Read this language's pack and the project's voice file whole.
+1. **The pack and the voice file.** Read this language's pack (in `orchestra-polyglot`, see
+   [SKILL.md](../SKILL.md#what-it-reads)) and the project's voice file whole.
 2. **The surface.** Keys or files usually group strings by screen. For each group in the input,
    read its other strings once, so you judge each string beside its neighbours.
 3. **Each string**, against the grounds below. Read it as its user would meet it. Say it to

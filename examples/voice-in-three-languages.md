@@ -4,7 +4,7 @@ A team ships a trip-splitting app in English, Korean and French. Its string file
 `lib/l10n/app_en.arb`, `app_ko.arb` and `app_fr.arb`. It installs the skill:
 
 ```sh
-npx skills add heeyunlee/orchestra --skill orchestra-polyglot
+npx skills add heeyunlee/orchestra --skill orchestra-polyglot --skill orchestra-polyglot-read
 ```
 
 ## Set up
@@ -29,9 +29,9 @@ of asking each question.
 
 After a change to the expense screen, the team runs:
 
-> /orchestra-polyglot Read, language ko, the strings changed in this branch
+> /orchestra-polyglot-read language ko, the strings changed in this branch
 
-The skill reads 6 strings and questions one: "정산이 성공적으로 완료되었습니다" is `wrong` on two
+The read runs in a fork, so the chat that asked for it can still write afterwards. It reads 6 strings and questions one: "정산이 성공적으로 완료되었습니다" is `wrong` on two
 grounds. "성공적으로" is a sign of translated copy (pack section 2), and the 합쇼체 ending breaks the
 project's 해요체 setting. It proposes "정산을 마쳤어요". The approver rules.
 

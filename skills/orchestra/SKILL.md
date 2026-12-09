@@ -2,7 +2,7 @@
 name: orchestra
 description: Routes /orchestra to an individual stage or takes a product request through Why, Research, Draw, Divide, and Conquer. Use for /orchestra menu shortcuts or a request that starts with Let's build.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Orchestra
@@ -28,6 +28,7 @@ when the profile lists languages. It can also be run on its own:
 | Menu shortcut | Direct command | Purpose |
 | --- | --- | --- |
 | `/orchestra polyglot` | `/orchestra-polyglot` | Voice: set, write or check copy in each language |
+| `/orchestra polyglot-read` | `/orchestra-polyglot-read` | Check one language's strings, read-only, in a fork |
 
 An exact installed skill name is also a valid stage. This lets users invoke a custom skill
 such as `/orchestra orchestra-accessibility`. Discover it through the host's available skills or its

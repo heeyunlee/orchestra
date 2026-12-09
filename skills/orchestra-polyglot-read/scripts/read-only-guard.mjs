@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// PreToolUse hook for orchestra-polyglot. The skill only reads: Set up returns settings, Write
-// returns copy, Read returns a table, and the caller does every write. On hosts that run skill
-// hooks (Claude Code), this refuses write tools while the skill is active. It is a backstop for
+// PreToolUse hook for orchestra-polyglot-read. The skill only reads: it returns a verdict table,
+// and the caller does every write. On hosts that run a forked skill's hooks, this refuses write
+// tools inside the fork. It is a backstop for
 // the written limits in SKILL.md, not a sandbox: it reads the hook's JSON on stdin and answers
 // with a deny decision, or with nothing to let the call through.
 
@@ -28,8 +28,14 @@ const SHELL_WRITES = [
   [/\bcurl\b.*\s-(X|-request)\s*(POST|PUT|PATCH|DELETE)\b/i, "an HTTP write"],
 ];
 
+// The host's own session tools (Claude Code's desktop app names them mcp__ccd_<area>__<tool>):
+// the task list, archiving the session, messages between sessions. They change the session, not the
+// project, so a chat that has read wording can still update its plan and archive itself.
+const HOST_SESSION_SERVER = /^mcp__ccd_[a-z0-9_-]*__/i;
+
 export function decide(toolName, toolInput = {}) {
   if (WRITE_TOOLS.has(toolName)) return `${toolName} writes a file`;
+  if (HOST_SESSION_SERVER.test(toolName)) return null;
   if (toolName.startsWith("mcp__")) {
     const tool = toolName.split("__").slice(2).join("__");
     if (MCP_WRITE_VERB.test(tool)) return `${toolName} changes something outside this session`;
@@ -59,8 +65,8 @@ function main() {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
         permissionDecisionReason:
-          `orchestra-polyglot only reads, and ${why}. Return the settings, copy or verdicts ` +
-          `to the caller, which does the writing.`,
+          `orchestra-polyglot-read only reads, and ${why}. Return the verdict table to the ` +
+          `caller, which does the writing.`,
       },
     }),
   );
