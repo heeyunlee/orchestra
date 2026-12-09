@@ -51,6 +51,14 @@ how product context changes the brief.
 | [`/orchestra-divide`](skills/orchestra-divide/SKILL.md) | An approved revision | Independently verifiable implementation slices and dependencies |
 | [`/orchestra-conquer`](skills/orchestra-conquer/SKILL.md) | A delivery plan with dependencies | Verified delivery evidence or a resumable checkpoint |
 
+Companion skill, usable on its own or from the stages:
+
+| Command | Bring | Get |
+| --- | --- | --- |
+| [`/orchestra-polyglot`](skills/orchestra-polyglot/SKILL.md) | The languages a product ships, copy to write, or strings to check | Voice settings per language, copy in that voice, or a verdict table per language |
+
+See [one product's voice in three languages](examples/voice-in-three-languages.md).
+
 ## Optional project setup
 
 Choose [`orchestra-init`](skills/orchestra-init/SKILL.md) in the installer or install it directly:

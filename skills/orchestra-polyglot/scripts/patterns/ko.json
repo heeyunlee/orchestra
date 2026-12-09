@@ -1,0 +1,282 @@
+{
+ "about": "Korean voice patterns, generic to any app. Counts strings (keys), not occurrences, unless a pattern says occurrences. Placeholders are stripped before matching unless a pattern says keep. A string is a 'full sentence' when it ends in 요/다/까/죠 or . ? !; 'short label' is 10 characters or fewer, no placeholder, no closing punctuation. 해요체 and 합쇼체 are told apart by the ending only: 요 versus 니다/니까. Not counted, because a regex cannot judge it: whether a short label ends in a noun (short-other-ending is only the complement of the verbal endings listed beside it), whether 요 belongs to a verb or to a noun such as 필요 (the common noun forms are excluded), and whether a string reads natural. A native reader decides those.",
+ "lang": "ko",
+ "sets": {
+  "sentence": {
+   "label": "full-sentence strings",
+   "match": "[요다까죠.?!]$"
+  },
+  "short-label": {
+   "label": "short labels (10 characters or fewer, no placeholder, no closing punctuation)",
+   "match": "^(?![\\s\\S]*[.?!…]$)[^{}]{1,10}$",
+   "placeholders": "keep"
+  }
+ },
+ "patterns": [
+  {
+   "id": "haeyo-end",
+   "label": "full sentences ending in 해요체 (요, optionally followed by . ? !)",
+   "match": "요[.?!]*$",
+   "in": "sentence"
+  },
+  {
+   "id": "hapsyo-end",
+   "label": "full sentences ending in 합쇼체 (니다 or 니까, optionally followed by . ? !)",
+   "match": "니[다까][.?!]*$",
+   "in": "sentence"
+  },
+  {
+   "id": "jyo-end",
+   "label": "full sentences ending in 죠 (해요체 contraction of 지요; not counted in haeyo-end)",
+   "match": "죠[.?!]*$",
+   "in": "sentence"
+  },
+  {
+   "id": "haeyo-any",
+   "label": "contains a 해요체 ending anywhere (요 not followed by Hangul, excluding the nouns 필요 중요 수요 주요 개요)",
+   "match": "(?<!필|중|수|주|개)요(?![가-힣])"
+  },
+  {
+   "id": "hapsyo-any",
+   "label": "contains a 합쇼체 ending anywhere (니다, or 니까 before a question mark)",
+   "match": "니다(?![가-힣])|니까\\s*\\?"
+  },
+  {
+   "id": "juseyo",
+   "label": "contains 주세요",
+   "match": "주세요"
+  },
+  {
+   "id": "hae-juseyo-spaced",
+   "label": "contains 해 주세요 (with a space)",
+   "match": "해 주세요"
+  },
+  {
+   "id": "hae-juseyo-joined",
+   "label": "contains 해주세요 (no space)",
+   "match": "해주세요"
+  },
+  {
+   "id": "haseyo",
+   "label": "contains 하세요",
+   "match": "하세요"
+  },
+  {
+   "id": "sipsio",
+   "label": "contains 십시오 (formal imperative)",
+   "match": "십시오"
+  },
+  {
+   "id": "sigesseoyo",
+   "label": "contains 시겠어요 (over-honorific question)",
+   "match": "시겠어요"
+  },
+  {
+   "id": "kkeseo",
+   "label": "contains 께서 (honorific subject particle)",
+   "match": "께서"
+  },
+  {
+   "id": "sinayo",
+   "label": "contains 시나요 (honorific question)",
+   "match": "시나요"
+  },
+  {
+   "id": "kkayo-question",
+   "label": "ends in a ~ㄹ까요? confirming question",
+   "match": "까요\\?$"
+  },
+  {
+   "id": "hal-kkayo",
+   "label": "contains the literal 할까요",
+   "match": "할까요"
+  },
+  {
+   "id": "nae",
+   "label": "contains 내 as the word 'my'",
+   "match": "(?<![가-힣])내 "
+  },
+  {
+   "id": "na-e",
+   "label": "contains 나에 as 'about me / to me'",
+   "match": "(?<![가-힣])나에"
+  },
+  {
+   "id": "dangsin",
+   "label": "contains 당신 (you)",
+   "match": "당신"
+  },
+  {
+   "id": "hoewonnim",
+   "label": "contains 회원님 (member, honorific)",
+   "match": "회원님"
+  },
+  {
+   "id": "gwiha",
+   "label": "contains 귀하 (formal you)",
+   "match": "귀하"
+  },
+  {
+   "id": "uri",
+   "label": "contains 우리 (we/our)",
+   "match": "(?<![가-힣])우리"
+  },
+  {
+   "id": "won-symbol",
+   "label": "contains the ₩ sign",
+   "match": "₩",
+   "placeholders": "keep"
+  },
+  {
+   "id": "digit-won",
+   "label": "contains a digit followed by 원",
+   "match": "\\d\\s*원",
+   "placeholders": "keep"
+  },
+  {
+   "id": "en-dash",
+   "label": "contains an en dash –",
+   "match": "–",
+   "placeholders": "keep"
+  },
+  {
+   "id": "em-dash",
+   "label": "contains an em dash —",
+   "match": "—",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ellipsis-char",
+   "label": "contains the single-character ellipsis …",
+   "match": "…",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ellipsis-dots",
+   "label": "contains three dots ...",
+   "match": "\\.\\.\\.",
+   "placeholders": "keep"
+  },
+  {
+   "id": "exclamation",
+   "label": "contains !",
+   "match": "!",
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-curly-double",
+   "label": "contains curly double quotes “ ”",
+   "match": "[“”]",
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-straight",
+   "label": "contains straight double quotes",
+   "match": "\"",
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-curly-single",
+   "label": "contains curly single quotes ‘ ’",
+   "match": "[‘’]",
+   "placeholders": "keep"
+  },
+  {
+   "id": "colon",
+   "label": "contains a colon",
+   "match": "[:]",
+   "placeholders": "keep"
+  },
+  {
+   "id": "particle-eul-reul",
+   "label": "contains a particle written as a pair, such as 을(를) or (으)로",
+   "match": "[을를은는이가와과]\\([을를은는이가와과]\\)|\\(으\\)로",
+   "placeholders": "keep"
+  },
+  {
+   "id": "doeeojim",
+   "label": "contains 되어지 (double passive)",
+   "match": "되어지"
+  },
+  {
+   "id": "seonggongjeok",
+   "label": "contains 성공적으로 ('successfully')",
+   "match": "성공적으로"
+  },
+  {
+   "id": "suhaeng",
+   "label": "contains 수행 ('perform')",
+   "match": "수행"
+  },
+  {
+   "id": "e-daehan",
+   "label": "contains 에 대한 or 에 대해",
+   "match": "에 대[한해]"
+  },
+  {
+   "id": "deul-plural",
+   "label": "contains the plural 들 before a particle (not 만들-)",
+   "match": "(?<=[가-힣])(?<!만|받아)들(?=[은는이가을를의도에과와])"
+  },
+  {
+   "id": "dwaeyo",
+   "label": "contains the contracted 돼요",
+   "match": "돼요"
+  },
+  {
+   "id": "dwaesseoyo",
+   "label": "contains the contracted 됐어요",
+   "match": "됐어요"
+  },
+  {
+   "id": "doeeot",
+   "label": "contains the uncontracted 되었",
+   "match": "되었"
+  },
+  {
+   "id": "no-hangul",
+   "label": "contains no Hangul at all",
+   "match": "^(?![\\s\\S]*\\p{Script=Hangul})",
+   "placeholders": "keep"
+  },
+  {
+   "id": "english-left-in",
+   "label": "contains no Hangul but two or more Latin words in a row (candidate untranslated English)",
+   "match": "^(?![\\s\\S]*\\p{Script=Hangul})[\\s\\S]*[A-Za-z]{3,} [A-Za-z]{3,}"
+  },
+  {
+   "id": "short-ends-gi",
+   "label": "short labels ending in -기",
+   "match": "기$",
+   "in": "short-label"
+  },
+  {
+   "id": "short-ends-eum",
+   "label": "short labels ending in -음, -됨 or -함",
+   "match": "[음됨함]$",
+   "in": "short-label"
+  },
+  {
+   "id": "short-ends-yo",
+   "label": "short labels that are 요 sentences",
+   "match": "요$",
+   "in": "short-label"
+  },
+  {
+   "id": "short-other-ending",
+   "label": "short labels ending in none of 기, 음, 됨, 함, 요 (noun candidates, not verified)",
+   "match": "[^기음됨함요]$",
+   "in": "short-label"
+  }
+ ],
+ "mixed": [
+  {
+   "id": "haeyo-hapsyo",
+   "label": "mixes 해요체 and 합쇼체 in one string",
+   "all": [
+    "haeyo-any",
+    "hapsyo-any"
+   ]
+  }
+ ]
+}

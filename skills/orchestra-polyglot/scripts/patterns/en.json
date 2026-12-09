@@ -1,0 +1,265 @@
+{
+ "about": "English voice patterns, generic to any app. Counts strings (keys); occurrences are reported where useful. Placeholders are stripped before matching unless a pattern says keep. 'Short label' is four words or fewer with no closing punctuation. Title Case is judged by the capitalisation of every word except small words (a, the, of, to, ...), so it is a proxy; the spelling and AI-copy lists are word lists and say nothing about whether a use is wrong. Not counted: whether copy reads natural, or whether a contraction suits the brand. A reader decides.",
+ "lang": "en",
+ "sets": {
+  "short-label": {
+   "label": "short labels (four words or fewer, no closing punctuation)",
+   "match": "^(?![\\s\\S]*[.?!…:]$)\\S+(?:\\s+\\S+){0,3}$",
+   "placeholders": "keep"
+  },
+  "multi-word-label": {
+   "label": "short labels of two to four words",
+   "match": "^(?![\\s\\S]*[.?!…:]$)\\S+(?:\\s+\\S+){1,3}$",
+   "placeholders": "keep"
+  },
+  "sentence": {
+   "label": "strings ending in . ? or !",
+   "match": "[.?!]$"
+  }
+ },
+ "patterns": [
+  {
+   "id": "contraction",
+   "label": "contains a contraction (n't, 're, 've, 'll, 'd, 'm, it's, that's, let's ...)",
+   "match": "(?<![\\p{L}])\\p{L}+(?:n['’]t|['’](?:re|ve|ll|d|m))(?![\\p{L}])|(?<![\\p{L}])(?:it|that|there|here|what|let|he|she|who|how|where)['’]s(?![\\p{L}])|(?<![\\p{L}])(?:can['’]t|won['’]t|ain['’]t)",
+   "flags": "iu",
+   "occurrences": true
+  },
+  {
+   "id": "uncontracted",
+   "label": "contains an uncontracted negative (do not, cannot, will not ...)",
+   "match": "(?<![\\p{L}'’-])(?:(?:do|does|did|is|are|was|were|have|has|had|would|could|should|will|must) not|cannot|can not)(?![\\p{L}-])",
+   "flags": "iu",
+   "occurrences": true
+  },
+  {
+   "id": "title-case",
+   "label": "short labels of 2-4 words with every word capitalised except small words (Title Case)",
+   "match": "^(?=\\S*\\p{Lu})[\\p{Lu}0-9]\\S*(?:\\s+(?:(?:a|an|the|of|to|in|on|for|and|or|but|at|by|with|from|vs\\.?|per|as|via)|[\\p{Lu}0-9]\\S*))*\\s+[\\p{Lu}0-9]\\S*$",
+   "in": "multi-word-label",
+   "placeholders": "keep"
+  },
+  {
+   "id": "sentence-case",
+   "label": "short labels of 2-4 words with a capital first word and lower-case later words (sentence case)",
+   "match": "^\\p{Lu}[^\\s]*(?:\\s+(?:\\p{Ll}|[^\\p{L}\\s])\\S*)+$",
+   "in": "multi-word-label",
+   "placeholders": "keep"
+  },
+  {
+   "id": "all-caps",
+   "label": "contains a word of three or more capitals (all-caps text)",
+   "match": "(?<![\\p{L}])\\p{Lu}{3,}(?![\\p{L}])",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ize-spelling",
+   "label": "contains -ize/-ization spelling (organize, categorize)",
+   "match": "(?<![\\p{L}])\\p{L}{3,}iz(?:e|es|ed|ing|ation|ations)(?![\\p{L}])",
+   "flags": "iu"
+  },
+  {
+   "id": "ise-spelling",
+   "label": "contains -ise/-isation spelling (organise, categorise), common non-variant words excluded",
+   "match": "(?<![\\p{L}])(?!(?:promise|exercise|otherwise|advise|expertise|enterprise|premise|precise|raise|rise|wise|surprise|noise|praise|concise|revise|supervise|franchise|compromise|comprise|devise|disguise|merchandise|paradise|demise|improvise|arise|despise|excise|televise|likewise|clockwise|rise|poise|cruise|bruise|treatise|chastise|apprise|incise|anise|guise|valise)(?![\\p{L}]))\\p{L}{3,}is(?:e|es|ed|ing|ation|ations)(?![\\p{L}])",
+   "flags": "iu"
+  },
+  {
+   "id": "us-spelling",
+   "label": "contains a US spelling (color, favorite, center, neighbor, behavior, gray, catalog, canceled, traveling)",
+   "match": "(?<![\\p{L}'’-])(?:colou?r(?:s|ed|ing)?|favou?rites?|centers?|neighbou?rs?|behaviou?rs?|gray|catalog(?:s|ed)?|canceled|traveling|labeled|license)(?![\\p{L}-])",
+   "flags": "iu",
+   "occurrences": true
+  },
+  {
+   "id": "uk-spelling",
+   "label": "contains a UK spelling (colour, favourite, centre, neighbour, behaviour, grey, catalogue, cancelled, travelling)",
+   "match": "(?<![\\p{L}'’-])(?:colour(?:s|ed|ing)?|favourites?|centres?|neighbours?|behaviours?|grey|catalogues?|cancelled|travelling|labelled|licence)(?![\\p{L}-])",
+   "flags": "iu",
+   "occurrences": true
+  },
+  {
+   "id": "we-our",
+   "label": "speaks as we/our (we, we're, our, ours)",
+   "match": "(?<![\\p{L}'’-])(?:we|our|ours|ourselves)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "you-your",
+   "label": "addresses the user as you/your",
+   "match": "(?<![\\p{L}'’-])(?:you|your|yours|yourself)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "first-person-my",
+   "label": "uses my/mine for the user's own things",
+   "match": "(?<![\\p{L}'’-])(?:my|mine)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "first-person-i",
+   "label": "uses I, I'm, me",
+   "match": "(?<![\\p{L}])(?:I|I['’](?:m|ll|ve|d)|me)(?![\\p{L}])",
+   "flags": "u"
+  },
+  {
+   "id": "exclamation",
+   "label": "contains !",
+   "match": "!",
+   "placeholders": "keep"
+  },
+  {
+   "id": "em-dash",
+   "label": "contains an em dash —",
+   "match": "—",
+   "placeholders": "keep",
+   "occurrences": true
+  },
+  {
+   "id": "en-dash",
+   "label": "contains an en dash –",
+   "match": "–",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ellipsis-char",
+   "label": "contains the single-character ellipsis …",
+   "match": "…",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ellipsis-dots",
+   "label": "contains three dots ...",
+   "match": "\\.\\.\\.",
+   "placeholders": "keep"
+  },
+  {
+   "id": "apostrophe-straight",
+   "label": "contains a straight apostrophe '",
+   "match": "'",
+   "placeholders": "keep"
+  },
+  {
+   "id": "apostrophe-curly",
+   "label": "contains a curly apostrophe ’",
+   "match": "’",
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-straight",
+   "label": "contains straight double quotes",
+   "match": "\"",
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-curly",
+   "label": "contains curly double quotes “ ”",
+   "match": "[“”]",
+   "placeholders": "keep"
+  },
+  {
+   "id": "oxford-comma",
+   "label": "lists with an Oxford comma (a, b, and c)",
+   "match": "[\\p{L}]+, [\\p{L}]+, (?:and|or) [\\p{L}]+",
+   "flags": "iu"
+  },
+  {
+   "id": "no-oxford-comma",
+   "label": "lists without an Oxford comma (a, b and c)",
+   "match": "[\\p{L}]+, [\\p{L}]+ (?:and|or) [\\p{L}]+",
+   "flags": "iu"
+  },
+  {
+   "id": "please",
+   "label": "contains please",
+   "match": "(?<![\\p{L}'’-])(?:please)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "apology",
+   "label": "contains sorry, oops, whoops or uh-oh",
+   "match": "(?<![\\p{L}'’-])(?:sorry|oops|whoops|uh-oh|apologi[sz]e)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "are-you-sure",
+   "label": "contains 'are you sure'",
+   "match": "are you sure",
+   "flags": "iu"
+  },
+  {
+   "id": "successfully",
+   "label": "contains successfully",
+   "match": "(?<![\\p{L}'’-])(?:successfully)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-seamless",
+   "label": "contains seamless / seamlessly",
+   "match": "(?<![\\p{L}'’-])(?:seamless(?:ly)?)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-effortless",
+   "label": "contains effortless / effortlessly",
+   "match": "(?<![\\p{L}'’-])(?:effortless(?:ly)?)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-unlock",
+   "label": "contains unlock (unlock, unlocks, unlocked, unlocking)",
+   "match": "(?<![\\p{L}'’-])(?:unlock(?:s|ed|ing)?)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-elevate",
+   "label": "contains elevate (elevate, elevates, elevated, elevating)",
+   "match": "(?<![\\p{L}'’-])(?:elevat(?:e|es|ed|ing))(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-delve",
+   "label": "contains delve (delve, delves, delving)",
+   "match": "(?<![\\p{L}'’-])(?:delv(?:e|es|ed|ing))(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-robust",
+   "label": "contains robust",
+   "match": "(?<![\\p{L}'’-])(?:robust)(?![\\p{L}-])",
+   "flags": "iu"
+  },
+  {
+   "id": "ai-copy-any",
+   "label": "contains any common AI-copy word (seamless, effortless, unlock, elevate, delve, robust, leverage, empower, streamline, supercharge, cutting-edge, game-changing, revolutionize, journey, tapestry, harness)",
+   "match": "(?<![\\p{L}'’-])(?:seamless(?:ly)?|effortless(?:ly)?|unlock(?:s|ed|ing)?|elevat(?:e|es|ed|ing)|delv(?:e|es|ed|ing)|robust|leverag(?:e|es|ed|ing)|empower(?:s|ed|ing)?|streamlin(?:e|es|ed|ing)|supercharg(?:e|es|ed|ing)|cutting-edge|game-chang(?:er|ing)|revolutioni[sz](?:e|es|ed|ing)|journey|tapestry|harness(?:es|ed|ing)?)(?![\\p{L}-])",
+   "flags": "iu"
+  }
+ ],
+ "mixed": [
+  {
+   "id": "apostrophes-both",
+   "label": "mixes straight and curly apostrophes in one string",
+   "all": [
+    "apostrophe-straight",
+    "apostrophe-curly"
+   ]
+  },
+  {
+   "id": "we-you",
+   "label": "mixes we/our and you/your in one string",
+   "all": [
+    "we-our",
+    "you-your"
+   ]
+  },
+  {
+   "id": "us-uk-spelling",
+   "label": "mixes US and UK spellings in one string",
+   "all": [
+    "us-spelling",
+    "uk-spelling"
+   ]
+  }
+ ]
+}

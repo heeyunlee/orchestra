@@ -1,0 +1,260 @@
+{
+ "about": "French voice patterns, generic to any app. Counts strings (keys); a pattern with occurrences also reports total hits. Placeholders are stripped before matching unless a pattern says keep. 'Short label' is four words or fewer. Not counted, because a regex cannot judge it: whether a first word ending in -er/-ir/-re is a verb (the proxy excludes the determiners Votre, Notre, Autre; nouns like Heure or Fichier still slip in), and whether a string reads natural. A native reader decides those.",
+ "lang": "fr",
+ "sets": {
+  "short-label": {
+   "label": "short labels (four words or fewer)",
+   "match": "^\\S+(?:\\s+\\S+){0,3}$",
+   "placeholders": "keep"
+  },
+  "three-words": {
+   "label": "strings of three or more words that are not all capitals",
+   "match": "^(?![^\\p{Ll}]*$)(?:\\S+\\s+){2,}\\S+$",
+   "placeholders": "keep"
+  }
+ },
+ "patterns": [
+  {
+   "id": "vous",
+   "label": "contains vous, votre or vos",
+   "match": "(?<![\\p{L}])(?:vous|votre|vos)(?![\\p{L}])",
+   "flags": "iu"
+  },
+  {
+   "id": "tu",
+   "label": "contains tu, ton, ta, tes, toi or t'",
+   "match": "(?<![\\p{L}])(?:tu|ton|ta|tes|toi)(?![\\p{L}])|(?<![\\p{L}])t['’]",
+   "flags": "iu"
+  },
+  {
+   "id": "infinitive-start",
+   "label": "short labels whose first word ends in -er, -ir or -re (verb proxy: Votre, Notre, Autre excluded)",
+   "match": "^(?!(?:Votre|Notre|Autre)(?![\\p{L}]))\\p{L}+(?:er|ir|re)(?![\\p{L}])",
+   "in": "short-label",
+   "placeholders": "keep"
+  },
+  {
+   "id": "imperative-ez-start",
+   "label": "short labels whose first word is a -ez imperative",
+   "match": "^\\p{L}+ez(?![\\p{L}])",
+   "in": "short-label",
+   "placeholders": "keep"
+  },
+  {
+   "id": "imperative-ez-bare",
+   "label": "short labels starting with a -ez imperative with no clitic pronoun (no hyphen)",
+   "match": "^\\p{L}+ez(?![\\p{L}-])",
+   "in": "short-label",
+   "placeholders": "keep"
+  },
+  {
+   "id": "title-case",
+   "label": "three or more words, every word after the first capitalised (names and Title Case)",
+   "match": "^\\S+(?:\\s+(?:[^\\p{L}\\s]*\\p{Lu}\\S*|[^\\p{L}\\s]+))+$",
+   "in": "three-words",
+   "placeholders": "keep"
+  },
+  {
+   "id": "space-before-question",
+   "label": "plain space (U+0020) before ?",
+   "match": " \\?",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "space-before-colon",
+   "label": "plain space (U+0020) before :",
+   "match": " :",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "space-before-semicolon",
+   "label": "plain space (U+0020) before ;",
+   "match": " ;",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "nbsp-before-double-punct",
+   "label": "no-break space (U+00A0) before ? : ;",
+   "match": " [?:;]",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "nnbsp-before-double-punct",
+   "label": "narrow no-break space (U+202F) before ? : ;",
+   "match": " [?:;]",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "no-space-before-double-punct",
+   "label": "no space before ? : ; after a letter (not a URL or a time)",
+   "match": "(?<=[\\p{L})»’'])(?!//)[?:;](?!\\d)",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "exclamation",
+   "label": "contains !",
+   "match": "!",
+   "placeholders": "keep"
+  },
+  {
+   "id": "guillemets",
+   "label": "contains « or »",
+   "match": "[«»]",
+   "placeholders": "keep"
+  },
+  {
+   "id": "guillemet-open-plain-space",
+   "label": "« followed by a plain space",
+   "match": "« ",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "guillemet-open-nbsp",
+   "label": "« followed by a no-break space",
+   "match": "« ",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "guillemet-close-plain-space",
+   "label": "plain space before »",
+   "match": " »",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "guillemet-close-nbsp",
+   "label": "no-break space before »",
+   "match": " »",
+   "occurrences": true,
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-straight",
+   "label": "contains straight double quotes",
+   "match": "\"",
+   "placeholders": "keep"
+  },
+  {
+   "id": "quotes-curly",
+   "label": "contains curly double quotes “ ”",
+   "match": "[“”]",
+   "placeholders": "keep"
+  },
+  {
+   "id": "apostrophe-straight",
+   "label": "contains a straight apostrophe '",
+   "match": "'",
+   "placeholders": "keep"
+  },
+  {
+   "id": "apostrophe-curly",
+   "label": "contains a curly apostrophe ’",
+   "match": "’",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ellipsis-char",
+   "label": "contains the single-character ellipsis …",
+   "match": "…",
+   "placeholders": "keep"
+  },
+  {
+   "id": "ellipsis-dots",
+   "label": "contains three dots ...",
+   "match": "\\.\\.\\.",
+   "placeholders": "keep"
+  },
+  {
+   "id": "em-dash",
+   "label": "contains an em dash —",
+   "match": "—",
+   "placeholders": "keep"
+  },
+  {
+   "id": "en-dash",
+   "label": "contains an en dash –",
+   "match": "–",
+   "placeholders": "keep"
+  },
+  {
+   "id": "euro-literal",
+   "label": "contains a literal €",
+   "match": "€",
+   "placeholders": "keep"
+  },
+  {
+   "id": "inclusive-point",
+   "label": "contains inclusive writing with a middle dot (·e)",
+   "match": "·e",
+   "placeholders": "keep"
+  },
+  {
+   "id": "inclusive-paren",
+   "label": "contains inclusive writing with (e)",
+   "match": "\\(e\\)",
+   "placeholders": "keep"
+  },
+  {
+   "id": "connecte-masculine",
+   "label": "contains the masculine singular participle connecté",
+   "match": "(?<![\\p{L}])connecté(?![\\p{L}])",
+   "flags": "iu"
+  },
+  {
+   "id": "plural-hack-s",
+   "label": "contains (s) instead of an ICU plural",
+   "match": "\\(s\\)",
+   "placeholders": "keep"
+  },
+  {
+   "id": "veuillez",
+   "label": "contains Veuillez",
+   "match": "(?<![\\p{L}])veuillez(?![\\p{L}])",
+   "flags": "iu"
+  },
+  {
+   "id": "avec-succes",
+   "label": "contains avec succès",
+   "match": "avec succès",
+   "flags": "iu"
+  },
+  {
+   "id": "etes-vous-sur",
+   "label": "contains Êtes-vous sûr",
+   "match": "êtes-vous sûr",
+   "flags": "iu"
+  },
+  {
+   "id": "desole",
+   "label": "contains Désolé",
+   "match": "désolé",
+   "flags": "iu"
+  }
+ ],
+ "mixed": [
+  {
+   "id": "apostrophes-both",
+   "label": "mixes straight and curly apostrophes in one string",
+   "all": [
+    "apostrophe-straight",
+    "apostrophe-curly"
+   ]
+  },
+  {
+   "id": "vous-tu",
+   "label": "mixes vous and tu in one string",
+   "all": [
+    "vous",
+    "tu"
+   ]
+  }
+ ]
+}

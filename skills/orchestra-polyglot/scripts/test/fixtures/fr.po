@@ -1,0 +1,29 @@
+# header comment
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgctxt "menu"
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Long text"
+msgstr ""
+"Un texte sur "
+"plusieurs lignes."
+
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d fichier"
+msgstr[1] "%d fichiers"
+
+msgid "Empty"
+msgstr ""
+
+#, fuzzy
+msgid "Maybe"
+msgstr "Peut-être"

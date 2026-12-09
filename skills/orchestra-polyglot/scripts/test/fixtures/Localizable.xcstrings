@@ -1,0 +1,17 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "greeting": { "localizations": {
+      "en": { "stringUnit": { "state": "translated", "value": "Hello there." } },
+      "ko": { "stringUnit": { "state": "translated", "value": "안녕하세요." } },
+      "fr": { "stringUnit": { "state": "translated", "value": "Bonjour." } } } },
+    "items": { "localizations": {
+      "en": { "variations": { "plural": {
+        "one": { "stringUnit": { "state": "translated", "value": "%d item" } },
+        "other": { "stringUnit": { "state": "translated", "value": "%d items" } } } } },
+      "ko": { "variations": { "plural": {
+        "other": { "stringUnit": { "state": "translated", "value": "항목 %d개예요." } } } } } } },
+    "Untranslated source key": {}
+  }
+}

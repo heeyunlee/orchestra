@@ -1,0 +1,7 @@
+/* Button */
+"save" = "저장";
+// a line comment
+"quote" = "그는 \"안녕\"이라고 했어요.\n다음 줄입니다.";
+/* multi
+   line comment */
+"%d items" = "항목 %d개예요.";
