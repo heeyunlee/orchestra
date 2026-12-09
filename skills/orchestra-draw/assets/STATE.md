@@ -7,6 +7,7 @@
 - Brief and go-ahead:
 - Artifact and revision:
 - Design language:
+- Languages and wording lane:
 - Approver and approval evidence:
 - Required audit, reviewers, states and environments:
 - Coverage and review evidence:

@@ -2,7 +2,7 @@
 name: orchestra-conquer
 description: Executes a dependency-aware design delivery plan and tracks real verification through readiness. Use when implementation slices are ready to start or delivery needs to resume from a checkpoint.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Run the implementation plan
@@ -31,6 +31,7 @@ missing or unchecked, record any required status check that is still owed.
 2. Start slices with satisfied dependencies. Run independent slices concurrently when authorized and supported, with separate ownership. Use sequential work in a host without delegation or when slices share prerequisites.
 3. Follow each slice through the project's review and verification gates. Record the tested revision, environment, and observed outcomes. Route failures back to the owner, fix within scope, and rerun the affected checks against the new revision.
 4. Run the combined acceptance check after the required slices land in the designated environment. Mark a slice or the parent ready only when its required evidence is in place. Apply any explicit approval rules before merging or deploying.
+   Before asking for merge or release approval, check whether the slice added or changed user-facing strings. If it did and the profile's `Language and voice` section lists languages, run `orchestra-polyglot`'s Read job on only those strings, once per language, and put the tables in the approval ask. Read never clears copy, so the ask shows every `wrong` and `ask` row for the approver to rule on. Even under `Wording decisions: Auto`, never mark a rewrite applied at this gate: a rewrite changes the slice and goes back through step 3. If `orchestra-polyglot` is unavailable, say so in the ask and list the wording read as owed.
 5. When deployment is requested and authorized, use the project's release procedure. Verify the
    deployed revision in the target environment and run the project's post-deploy smoke check.
    Record the observed result.
