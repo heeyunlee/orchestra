@@ -48,9 +48,11 @@ let the user defer any field.
 4. **Language and voice.** Ask: **"Which languages does the product ship in?"** One language
    counts: an English-only product still has a voice. If the user answers `None`, record `None`
    and move on. Otherwise invoke the `orchestra-polyglot` skill by name and ask for its Set up
-   job, passing the languages, the project root, and the profile's `Wording decisions` setting
-   if one exists. Set up measures the strings, asks its own voice questions, and returns a
-   `Language and voice` section and one voice file per language. It writes nothing; this skill
+   job, passing the languages, the project root, and `Wording decisions: Auto`. Don't ask the
+   user to choose between Ask and Auto: agents take the measured or recommended wording, and the
+   user can change the line to `Ask` in the profile later. If an existing profile already says
+   `Ask`, keep it. Set up measures the strings, takes the measured or recommended answer to each
+   voice question, shows one summary to confirm, and returns a `Language and voice` section and one voice file per language. It writes nothing; this skill
    saves what it returns, with the rest of the profile. If `orchestra-polyglot` isn't
    installed, say so, give the install command
    `npx skills add heeyunlee/orchestra --skill orchestra-polyglot`, and record
@@ -123,14 +125,15 @@ unavailable, Divide can still return Jira-ready Markdown drafts. The user can ed
 profile or rerun init to change a selection.
 
 A product that ships in English and Korean, with `orchestra-polyglot` installed. Set up measures
-the strings, asks its voice questions, and returns this section with two voice files:
+the strings, takes the measured or recommended answer to each voice question, shows one summary
+to confirm, and returns this section with two voice files:
 
 ```markdown
 ## Language and voice
 
 - Languages: en (source), ko
 - String files: `lib/l10n/app_*.arb`
-- Wording decisions: Ask
+- Wording decisions: Auto
 - en: US spelling · sentence case → `docs/wording/en.md`
 - ko: 해요체 · no 당신 → `docs/wording/ko.md`
 ```

@@ -15,7 +15,7 @@ Unspecified
 
 Set by `orchestra-polyglot` Set up through `orchestra-init`. `None` means the project opted out.
 The section lists the languages (source first), the string files, `Wording decisions: Ask` or
-`Auto`, and each language's confirmed settings with the path to its voice file.
+`Auto` (Init sets `Auto`: agents use the recommended wording without asking), and each language's confirmed settings with the path to its voice file.
 
 ## Companion tools by stage
 

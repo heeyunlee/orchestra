@@ -49,7 +49,8 @@ anything is saved.
 Also ask, once for the project:
 
 - the path for voice files (default `docs/wording/<lang>.md`);
-- `Ask` or `Auto` for wording decisions, explained in one line each;
+- `Ask` or `Auto` for wording decisions, explained in one line each, unless the caller passed it
+  (`orchestra-init` passes `Auto`) or the profile already has the line;
 - for each target language, whether settled terms exist already (a glossary, a terms sheet). Offer
   to seed section 2 of each voice file from strings that repeat across keys, each as a proposal.
 

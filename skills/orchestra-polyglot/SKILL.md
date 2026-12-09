@@ -3,7 +3,7 @@ name: orchestra-polyglot
 description: Sets, writes, and checks a product's voice in each language it ships, one language included. Use to choose voice settings such as Korean speech level, French vous or tu, or English spelling and case; to write interface copy in each language; or to read new or changed strings for machine-translated or off-voice wording.
 allowed-tools: Read Grep Glob Bash(node:*) WebSearch WebFetch
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 hooks:
   PreToolUse:
     - matcher: "*"
