@@ -35,6 +35,14 @@ test("lets MCP reads through", () => {
   }
 });
 
+test("lets the host's own session tools through", () => {
+  for (const tool of [
+    "mcp__ccd_session_mgmt__archive_session",
+    "mcp__ccd_session_mgmt__send_message",
+    "mcp__ccd_turn__update_plan",
+  ]) assert.equal(decide(tool, {}), null, tool);
+});
+
 test("refuses shell writes", () => {
   for (const command of [
     "git push origin HEAD",

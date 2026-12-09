@@ -24,8 +24,9 @@ when independence is required. They should leave the artifact unchanged.
   contrast, navigation, deep-link or reload behavior, and layout at the agreed sizes where
   applicable. Report limitations of browser, device, visual or accessibility tooling.
 - **Wording:** When the profile's `Language and voice` section lists languages, run
-  `orchestra-polyglot`'s Read job on the revision's new or changed strings, once per language,
-  the source language included. Read returns a table per language: each string is `ok`,
+  `orchestra-polyglot`'s Read job, the `orchestra-polyglot-read` skill, on the revision's new or
+  changed strings, once per language, the source language included. It runs in a fork, so pass it
+  the strings themselves or the files and revision to read them from. Read returns a table per language: each string is `ok`,
   `wrong` with a rewrite, or `ask` with a question for the owner. It never clears a revision:
   an `ok` row means no problem found, not approved copy. Treat a `wrong` row as P1 and an `ask`
   row as an open decision. Under `Wording decisions: Auto`, rewrites marked applied go into the

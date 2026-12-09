@@ -2,7 +2,7 @@
 name: orchestra-init
 description: Checks available skills and interviews a team about tools and project defaults. Use when initializing orchestra or updating the tracker, skills, plugins, connectors, MCP servers, or workflow settings.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Initial Lines
@@ -55,7 +55,7 @@ let the user defer any field.
    voice question, shows one summary to confirm, and returns a `Language and voice` section and one voice file per language. It writes nothing; this skill
    saves what it returns, with the rest of the profile. If `orchestra-polyglot` isn't
    installed, say so, give the install command
-   `npx skills add heeyunlee/orchestra --skill orchestra-polyglot`, and record
+   `npx skills add heeyunlee/orchestra --skill orchestra-polyglot --skill orchestra-polyglot-read`, and record
    `Unspecified (orchestra-polyglot not installed)`. Never ask the voice questions yourself.
 5. **Design and delivery.** Ask where to find design guidelines, artifacts, and checkpoints.
    Ask who approves designs, what evidence they need, and what counts as ready to deliver.

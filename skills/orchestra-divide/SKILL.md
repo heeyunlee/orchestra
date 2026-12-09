@@ -2,7 +2,7 @@
 name: orchestra-divide
 description: Turns an approved design into implementation slices, dependencies, and QA checks. Use when engineering needs a delivery plan tied to the exact approved revision.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Plan the engineering work
@@ -31,7 +31,7 @@ For tracker-shaped drafts, preserve the destination, terminology, and dependenci
 1. Locate affected entry points, shared components, data contracts, flags, and existing tests. Note where existing behavior or older data needs support. Use project architecture and delivery conventions.
 2. Split the work into the smallest independently verifiable slices. Give each slice an outcome, scope, out-of-scope boundary, dependencies, and acceptance checks. Map every required state to an owner.
 3. Identify technical dependencies and the design states that can be delivered together. Order the dependency chain, looking for cycles, and mark parallel work that touches separate ownership boundaries.
-4. Define verification with test data, environment, devices or viewports, expected outcomes, and any deployment dependency. Include the end-to-end check that confirms the assembled feature. When the profile's `Language and voice` section lists languages, add one QA check to each slice that changes user-facing strings: a wording read per language with `orchestra-polyglot`, run on that slice's new or changed strings.
+4. Define verification with test data, environment, devices or viewports, expected outcomes, and any deployment dependency. Include the end-to-end check that confirms the assembled feature. When the profile's `Language and voice` section lists languages, add one QA check to each slice that changes user-facing strings: a wording read per language with `orchestra-polyglot-read`, `orchestra-polyglot`'s Read job, run on that slice's new or changed strings.
 5. Create or update tickets when the task calls for tracker writes, they are authorized, and
    the configured tracker is available. For drafts, return the plan as Markdown. Record the
    parent outcome and when it is ready to ship.

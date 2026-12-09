@@ -59,6 +59,7 @@ changed strings before a merge or release approval ask.
 | Command | Bring | Get |
 | --- | --- | --- |
 | [`/orchestra-polyglot`](skills/orchestra-polyglot/SKILL.md) | The languages a product ships, copy to write, or strings to check | Voice settings per language, copy in that voice, or a verdict table per language |
+| [`/orchestra-polyglot-read`](skills/orchestra-polyglot-read/SKILL.md) | One language and its new or changed strings | A verdict table, read in a forked read-only context so the calling chat keeps writing |
 
 See [one product's voice in three languages](examples/voice-in-three-languages.md).
 
@@ -78,7 +79,7 @@ the product ships in. With [`orchestra-polyglot`](skills/orchestra-polyglot/SKIL
 init runs its Set up and saves the voice settings and a voice file per language:
 
 ```sh
-npx skills add heeyunlee/orchestra --skill orchestra-polyglot
+npx skills add heeyunlee/orchestra --skill orchestra-polyglot --skill orchestra-polyglot-read
 ```
 
 Selections are saved in `ORCHESTRA-SCORE.md` at your project's root. Edit the
